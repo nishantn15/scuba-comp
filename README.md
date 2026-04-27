@@ -10,26 +10,50 @@ your phone's magnetic-compass sensor. Built as an Open Water refresher / drill t
 
 ## Where the files live
 
+Everything is under `/sdcard/Download/scuba-compass/`. Top level is the **play
+copy** (where you edit and test). The `publish/` subfolder is the **publish copy**
+— a git working tree wired to GitHub Pages.
+
 ```
 /sdcard/Download/scuba-compass/
-├── index.html   ← the app (HTML + CSS + JS, fully self-contained)
-├── launch.sh    ← one-tap launcher (server + browser)
-└── README.md    ← this file
+├── index.html        ← the app — edit this
+├── README.md
+├── launch.sh         ← runs the local server (default) or pushes to Pages
+└── publish/          ← git working tree → https://github.com/nishantn15/scuba-comp
+    ├── .git/
+    ├── .nojekyll
+    ├── index.html    ← copy that gets pushed (synced by `launch.sh publish`)
+    ├── README.md
+    └── launch.sh
 ```
 
-## Launch (Termux, recommended)
+You only ever need to edit files at the **top level**. `launch.sh publish` syncs
+the play copy down into `publish/`, commits, and pushes — no manual file shuffling.
+
+## Run locally
 
 ```bash
 bash /sdcard/Download/scuba-compass/launch.sh
 ```
 
-That script:
-1. Starts `python3 -m http.server 8000` in the folder (or reuses one if running)
-2. Opens `http://127.0.0.1:8000/?v=<timestamp>` in your default browser
+Starts `python3 -m http.server 8000` in the folder (or reuses one if running) and
+opens `http://127.0.0.1:8000/?v=<timestamp>` in your default browser. The `?v=`
+suffix dodges Android Chrome's aggressive HTML caching.
 
-The trailing `?v=…` is a cache-buster — Android Chrome aggressively caches local
-pages and will keep serving the old version unless you bypass cache. The launcher
-adds a fresh timestamp on every run.
+## Publish to the live site
+
+After editing `index.html`, push the change to <https://nishantn15.github.io/scuba-comp/>:
+
+```bash
+bash /sdcard/Download/scuba-compass/launch.sh publish "what changed"
+# or just:
+bash /sdcard/Download/scuba-compass/launch.sh publish
+```
+
+The script copies `index.html`, `README.md`, `launch.sh` into `publish/`, runs
+`git commit && git push`, and prints the live URL. Pages rebuilds in ~30 s.
+
+If nothing changed since the last publish, the script is a no-op.
 
 ## Manual launch
 
