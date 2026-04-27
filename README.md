@@ -1,5 +1,10 @@
 # SK-8 Scuba Compass — Refresher & Trainer
 
+> **Live demo:** <https://nishantn15.github.io/scuba-comp/>
+>
+> Open on your phone in Chrome (Android) or Safari (iOS). Tap **Enable phone
+> compass** and grant permission — the bezel and card move with the phone.
+
 Single-file interactive HTML that mimics a Suunto SK-8 style dive compass and uses
 your phone's magnetic-compass sensor. Built as an Open Water refresher / drill tool.
 

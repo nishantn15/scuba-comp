@@ -85,6 +85,23 @@
     color: var(--ink-0);
   }
   header.app .sub { font-size: 11px; color: var(--ink-2); margin-top: 2px; letter-spacing: .08em; }
+  header.app .live-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    text-decoration: none;
+    font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--lume);
+    background: rgba(216,255,90,.08);
+    border: 1px solid rgba(216,255,90,.3);
+    padding: 6px 10px; border-radius: 999px;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  header.app .live-badge:hover { background: rgba(216,255,90,.15); border-color: rgba(216,255,90,.55); }
+  header.app .live-badge .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--lume);
+    box-shadow: 0 0 8px var(--lume-glow);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
 
   nav.tabs {
     display: grid; grid-template-columns: repeat(4, 1fr);
@@ -531,10 +548,13 @@
 
 <header class="app">
   <div class="logo">SK8</div>
-  <div>
+  <div style="flex: 1 1 auto;">
     <h1>Scuba Compass</h1>
     <div class="sub">SK-8 Style · Open Water Refresher</div>
   </div>
+  <a class="live-badge" href="https://nishantn15.github.io/scuba-comp/" target="_blank" rel="noopener">
+    <span class="dot"></span>Live
+  </a>
 </header>
 
 <nav class="tabs" role="tablist">
